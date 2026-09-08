@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oils.ly — نطاق للبيع | Domain For Sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0906;
+    --bg-2:#161009;
+    --steel:#c8c2b8;
+    --red:#c31b1b;
+    --red-deep:#7d1010;
+    --red-glow:#ff3b30;
+    --royal:#1e3ae0;
+    --royal-deep:#0f1f8f;
+    --cream:#f4ede1;
+    --grain-op:0.05;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 600px at 78% 15%, rgba(195,27,27,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(30,58,224,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    color:var(--cream);
+    font-family:'Almarai', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:var(--grain-op);
+    pointer-events:none;
+    z-index:50;
+    mix-blend-mode:overlay;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:36px 28px 60px;
+    position:relative;
+    z-index:2;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:28px;
+    border-bottom:1px solid rgba(244,237,225,0.1);
+    opacity:0;
+    animation:fadeDown .7s ease forwards;
+  }
+  .brandmark{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:22px;
+    letter-spacing:0.5px;
+    color:var(--cream);
+  }
+  .brandmark span{color:var(--red-glow);}
+  .lang-pill{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--steel);
+    border:1px solid rgba(244,237,225,0.25);
+    padding:6px 14px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+    padding-top:64px;
+  }
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr; padding-top:40px;}
+    .can-stage{order:-1;}
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:linear-gradient(90deg, var(--red-deep), var(--red));
+    color:var(--cream);
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    padding:9px 18px;
+    border-radius:999px;
+    box-shadow:0 8px 24px -6px rgba(195,27,27,0.55);
+    opacity:0;
+    animation:fadeUp .7s ease .15s forwards;
+  }
+  .badge::before{content:"●"; color:var(--red-glow); font-size:9px;}
+
+  h1.headline{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-size:clamp(46px, 7vw, 84px);
+    line-height:0.98;
+    margin-top:22px;
+    color:var(--cream);
+    opacity:0;
+    animation:fadeUp .8s ease .3s forwards;
+  }
+  h1.headline .ar-strong{
+    font-family:'Almarai', sans-serif;
+    font-weight:800;
+    display:block;
+    color:var(--red-glow);
+    font-size:clamp(40px, 6vw, 68px);
+    margin-bottom:6px;
+  }
+
+  .domain-tag{
+    font-family:'Space Mono', monospace;
+    font-size:clamp(28px, 4vw, 40px);
+    font-weight:700;
+    color:var(--cream);
+    letter-spacing:1px;
+    margin-top:20px;
+    opacity:0;
+    animation:fadeUp .8s ease .45s forwards;
+  }
+  .domain-tag .dotly{color:var(--royal); }
+  .domain-tag .oils{
+    background:linear-gradient(180deg, #fff, #d8d2c6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .sub{
+    margin-top:22px;
+    max-width:460px;
+    color:var(--steel);
+    font-size:16px;
+    line-height:1.9;
+    opacity:0;
+    animation:fadeUp .8s ease .6s forwards;
+  }
+  .sub .en{
+    display:block;
+    margin-top:10px;
+    font-family:'Space Mono', monospace;
+    direction:ltr;
+    text-align:left;
+    font-size:12.5px;
+    letter-spacing:0.5px;
+    color:#8b8478;
+  }
+
+  .cta-row{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:fadeUp .8s ease .75s forwards;
+  }
+
+  .wa-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(135deg, var(--royal), var(--royal-deep));
+    color:#fff;
+    text-decoration:none;
+    font-family:'Almarai', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    padding:16px 26px;
+    border-radius:14px;
+    box-shadow:0 14px 34px -10px rgba(30,58,224,0.65), inset 0 1px 0 rgba(255,255,255,0.15);
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+    animation:pulseBtn 2.6s ease-in-out infinite;
+  }
+  .wa-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 20px 42px -8px rgba(30,58,224,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .wa-btn svg{width:22px;height:22px;flex-shrink:0;}
+  .wa-btn .num{
+    font-family:'Space Mono', monospace;
+    font-weight:400;
+    font-size:12.5px;
+    color:rgba(255,255,255,0.75);
+    direction:ltr;
+  }
+
+  .price-note{
+    align-self:center;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:#8b8478;
+    text-transform:uppercase;
+  }
+
+  /* ===== Jerrycan Illustration ===== */
+  .can-stage{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:420px;
+  }
+  .can-glow{
+    position:absolute;
+    width:340px; height:340px;
+    background:radial-gradient(circle, rgba(195,27,27,0.35), transparent 70%);
+    filter:blur(10px);
+    z-index:0;
+    animation:glowPulse 4s ease-in-out infinite;
+  }
+  .can-svg{
+    position:relative;
+    z-index:1;
+    width:min(360px, 78vw);
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,0.55));
+    animation:floatCan 5s ease-in-out infinite;
+    opacity:0;
+    animation:floatCan 5s ease-in-out infinite, fadeUp 1s ease .3s forwards;
+  }
+
+  /* ===== Footer strip ===== */
+  .foot{
+    margin-top:90px;
+    padding-top:26px;
+    border-top:1px solid rgba(244,237,225,0.1);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    color:#6f6a5f;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:1px;
+  }
+  .foot .divider{color:var(--red);}
+
+  @keyframes fadeUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeDown{from{opacity:0; transform:translateY(-14px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes floatCan{0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-16px) rotate(1deg);}}
+  @keyframes glowPulse{0%,100%{opacity:0.7; transform:scale(1);} 50%{opacity:1; transform:scale(1.08);}}
+  @keyframes pulseBtn{0%,100%{box-shadow:0 14px 34px -10px rgba(30,58,224,0.65), inset 0 1px 0 rgba(255,255,255,0.15);} 50%{box-shadow:0 14px 44px -6px rgba(30,58,224,0.9), inset 0 1px 0 rgba(255,255,255,0.2);}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brandmark">oils<span>.ly</span></div>
+    <div class="lang-pill">AR / EN</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="badge">للبيع الآن · Available Now</div>
+
+      <h1 class="headline">
+        <span class="ar-strong">نطاق للبيع</span>
+        Premium Domain
+      </h1>
+
+      <div class="domain-tag"><span class="oils">oils</span><span class="dotly">.ly</span></div>
+
+      <p class="sub">
+        اسم نطاق قصير وقوي، مثالي لأي مشروع في مجال الزيوت، الوقود، أو التجارة. فرصة استثمارية نادرة لا تتكرر.
+        <span class="en">A short, powerful domain — ideal for any oil, fuel, or trading brand. A rare investment opportunity.</span>
+      </p>
+
+      <div class="cta-row">
+        <a class="wa-btn" href="https://wa.me/218917021437" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.477 2 12c0 1.876.514 3.633 1.407 5.137L2 22l4.994-1.378A9.953 9.953 0 0012.001 22C17.523 22 22 17.523 22 12S17.523 2 12.001 2zm0 18.111c-1.647 0-3.183-.454-4.494-1.243l-.322-.191-3.204.885.86-3.13-.21-.322A8.093 8.093 0 013.889 12c0-4.475 3.637-8.111 8.112-8.111 4.474 0 8.11 3.636 8.11 8.111 0 4.475-3.636 8.111-8.11 8.111z"/></svg>
+          <span>تواصل واتساب</span>
+        </a>
+        <div class="price-note">Serious inquiries only</div>
+      </div>
+    </div>
+
+    <div class="can-stage">
+      <div class="can-glow"></div>
+      <svg class="can-svg" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8321f"/>
+            <stop offset="45%" stop-color="#c31b1b"/>
+            <stop offset="100%" stop-color="#7d1010"/>
+          </linearGradient>
+          <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a3a3a"/>
+            <stop offset="100%" stop-color="#111"/>
+          </linearGradient>
+          <linearGradient id="labelGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7f0e3"/>
+            <stop offset="100%" stop-color="#e6dcc8"/>
+          </linearGradient>
+          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- handle -->
+        <path d="M105 40 Q150 -5 195 40" stroke="#171717" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M105 40 Q150 -5 195 40" stroke="#3a3a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+        <!-- cap -->
+        <rect x="128" y="30" width="44" height="30" rx="6" fill="url(#capGrad)"/>
+        <rect x="122" y="52" width="56" height="16" rx="4" fill="#0c0c0c"/>
+
+        <!-- body -->
+        <path d="M40 90
+                 Q40 68 62 68
+                 L238 68
+                 Q260 68 260 90
+                 L268 330
+                 Q268 358 240 358
+                 L60 358
+                 Q32 358 32 330
+                 Z" fill="url(#bodyGrad)" stroke="#4a0a0a" stroke-width="2"/>
+
+        <!-- top shoulder crease -->
+        <path d="M40 96 Q150 118 260 96" stroke="#7d1010" stroke-width="3" fill="none" opacity="0.6"/>
+
+        <!-- ridges bottom -->
+        <path d="M45 320 L255 320" stroke="#5c0d0d" stroke-width="4" opacity="0.5"/>
+        <path d="M50 335 L250 335" stroke="#5c0d0d" stroke-width="4" opacity="0.4"/>
+
+        <!-- sheen -->
+        <path d="M60 90 Q80 90 82 340 L100 340 Q92 90 90 90 Z" fill="url(#sheen)"/>
+
+        <!-- label -->
+        <rect x="58" y="150" width="184" height="110" rx="10" fill="url(#labelGrad)" stroke="#c9bfa8" stroke-width="2"/>
+        <rect x="58" y="150" width="184" height="110" rx="10" fill="none" stroke="#7d1010" stroke-width="1.5" transform="translate(4,4)" opacity="0.15"/>
+
+        <text x="150" y="205" text-anchor="middle" font-family="Almarai, sans-serif" font-weight="800" font-size="40" fill="#7d1010">زيوت</text>
+        <text x="150" y="238" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="15" letter-spacing="4" fill="#3a2a1a">OILS</text>
+        <line x1="78" y1="217" x2="222" y2="217" stroke="#c9bfa8" stroke-width="1.5"/>
+
+        <!-- small side spout -->
+        <path d="M255 130 Q280 130 278 155 Q276 172 258 168 Z" fill="url(#bodyGrad)" stroke="#4a0a0a" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>oils.ly <span class="divider">/</span> نطاق حصري للبيع</span>
+    <span>Exclusive Domain For Sale <span class="divider">/</span> WhatsApp Only</span>
+  </div>
+
+</div>
+</body>
+</html>
